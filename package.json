@@ -1,0 +1,84 @@
+{
+  "name": "smartstudy-ai",
+  "productName": "SmartStudy AI",
+  "version": "1.0.0",
+  "description": "SmartStudy AI — learn smarter, understand deeper, score higher. Desktop edition.",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "author": {
+    "name": "SmartStudy AI"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "node scripts/build-backend.mjs",
+    "build": "npm run build:frontend && npm run build:backend",
+    "pack": "npm run build && electron-builder --win --dir && node scripts/patch-exe.mjs && node scripts/verify-package.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "dist": "npm run pack && electron-builder --prepackaged release/win-unpacked --win nsis",
+    "installer": "npm run dist",
+    "start": "electron .",
+    "typecheck": "npm --prefix frontend run typecheck"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.smartstudy.ai",
+    "productName": "SmartStudy AI",
+    "copyright": "Copyright © 2026 SmartStudy AI",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/smartstudy-backend",
+        "to": "backend"
+      },
+      {
+        "from": "frontend/dist",
+        "to": "ui"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/assets/icon.ico",
+      "artifactName": "SmartStudyAI-Setup.${ext}",
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SmartStudy AI",
+      "uninstallDisplayName": "SmartStudy AI",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "SmartStudyAI-Setup.exe",
+      "installerIcon": "desktop/assets/icon.ico",
+      "uninstallerIcon": "desktop/assets/icon.ico"
+    }
+  }
+}

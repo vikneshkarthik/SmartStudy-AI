@@ -1,0 +1,48 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+backend/.env
+backend/data/
+backend/.venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# node
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# desktop packaging output
+release/
+build/
+backend/dist/
+backend/build/
+*.spec
+*.blockmap
+
+# uploads / exports / packaged data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+data/uploads/
+credentials.bin
+secrets.json
+
+# editors / os
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local backup files
+*.zip
+.freebuff/
+
+# TypeScript cache
+*.tsbuildinfo

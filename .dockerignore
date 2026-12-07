@@ -1,0 +1,12 @@
+﻿.git
+node_modules
+**/node_modules
+**/.venv
+.env
+**/.env
+backend/data
+frontend/dist
+release
+desktop
+scripts
+*.zip

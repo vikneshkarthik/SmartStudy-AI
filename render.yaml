@@ -1,0 +1,13 @@
+﻿services:
+  - type: web
+    name: smartstudy-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: SMARTSTUDY_DATA_DIR
+        value: /tmp/smartstudy-data
+      - key: GEMINI_API_KEY
+        sync: false

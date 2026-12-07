@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;"
+    />
+    <title>SmartStudy AI — Set up your API key</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --brand: #7c5cff;
+        --brand-2: #a855f7;
+        --ink: #eceefb;
+        --muted: #9ba0bd;
+        --line: rgba(255, 255, 255, 0.1);
+        --card: rgba(20, 22, 40, 0.72);
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --bad: #fb7185;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px 30px 24px;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(130% 110% at 12% -10%, #211a45 0%, #0d1021 48%, #080a14 100%);
+        -webkit-user-select: none;
+        user-select: none;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .head {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+        display: grid;
+        place-items: center;
+        flex: none;
+        box-shadow: 0 10px 26px rgba(124, 92, 255, 0.32);
+      }
+      .mark svg {
+        width: 25px;
+        height: 25px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        backdrop-filter: blur(6px);
+      }
+      .card + .card {
+        margin-top: 12px;
+      }
+      ol {
+        margin: 0 0 14px;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      ol li {
+        margin-bottom: 4px;
+      }
+      ol strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .field {
+        position: relative;
+      }
+      input {
+        width: 100%;
+        padding: 11px 84px 11px 12px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: rgba(8, 10, 20, 0.7);
+        color: var(--ink);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 12.5px;
+        outline: none;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      input:focus {
+        border-color: rgba(124, 92, 255, 0.7);
+        box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+      }
+      .reveal {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        border-radius: 7px;
+        padding: 4px 9px;
+        font-size: 10.5px;
+        cursor: pointer;
+      }
+      .reveal:hover {
+        color: var(--ink);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      button {
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        padding: 9px 16px;
+        transition: filter 0.15s ease, background 0.15s ease;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+        box-shadow: 0 8px 20px rgba(124, 92, 255, 0.28);
+      }
+      .primary:not(:disabled):hover {
+        filter: brightness(1.08);
+      }
+      .ghost {
+        color: var(--muted);
+        background: transparent;
+        border-color: var(--line);
+      }
+      .ghost:hover {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .link {
+        color: #b9a6ff;
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 12px;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .status {
+        margin-top: 12px;
+        font-size: 12px;
+        min-height: 18px;
+        color: var(--muted);
+      }
+      .status.ok {
+        color: var(--ok);
+      }
+      .status.bad {
+        color: var(--bad);
+      }
+      .status.warn {
+        color: var(--warn);
+      }
+      .note {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .note svg {
+        flex: none;
+        margin-top: 2px;
+      }
+      .note strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .warnbox {
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        background: rgba(251, 191, 36, 0.08);
+        color: #fcd9a4;
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 11.5px;
+        line-height: 1.55;
+        margin-bottom: 12px;
+        display: none;
+      }
+      code {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 11px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+      .footer {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        color: #7e83a1;
+        font-size: 10.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4 3 8l9 4 9-4-9-4Z" />
+          <path d="M6.5 10.5V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5" />
+        </svg>
+      </div>
+      <div>
+        <h1>Connect SmartStudy AI to Gemini</h1>
+        <p class="sub">One-time setup. Your key stays on this computer.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <ol>
+        <li>Open <strong>Google AI Studio</strong> and sign in with your Google account.</li>
+        <li>Choose <strong>Create API key</strong> and copy it.</li>
+        <li>Paste it below, then press <strong>Save &amp; test</strong>.</li>
+      </ol>
+      <div class="warnbox" id="storageWarning"></div>
+      <label for="key">Gemini API key</label>
+      <div class="field">
+        <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="AQ.Ab8…" />
+        <button class="reveal" id="reveal" type="button">Show</button>
+      </div>
+      <div class="row">
+        <button class="primary" id="save" type="button">Save &amp; test</button>
+        <button class="link" id="getKey" type="button">Get a free API key ↗</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="card">
+      <div class="note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 3 4.5 6v6c0 4.2 3.2 7.6 7.5 9 4.3-1.4 7.5-4.8 7.5-9V6L12 3Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <div>
+          <strong>How your key is handled.</strong> It is encrypted with Windows secure storage (DPAPI) inside your user
+          profile and handed to the local Python service at startup. It is never written into the app folder, never
+          logged, and never sent to the interface — all AI calls happen inside the local backend.
+        </div>
+      </div>
+      <div class="row" style="justify-content: space-between">
+        <button class="ghost" id="skip" type="button">Continue without AI</button>
+        <span style="font-size: 11px; color: #7e83a1">You can change this later: File → API Key Settings…</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span id="version">SmartStudy AI</span>
+      <span id="dataHint"></span>
+    </div>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const saveBtn = document.getElementById("save");
+      const skipBtn = document.getElementById("skip");
+      const keyInput = document.getElementById("key");
+      const warning = document.getElementById("storageWarning");
+      const desktop = window.smartstudyDesktop;
+
+      function setStatus(text, tone) {
+        statusEl.textContent = text;
+        statusEl.className = `status${tone ? ` ${tone}` : ""}`;
+      }
+
+      if (!desktop) {
+        setStatus("Desktop bridge unavailable — please reinstall SmartStudy AI.", "bad");
+        saveBtn.disabled = true;
+      } else {
+        desktop.status().then((info) => {
+          document.getElementById("version").textContent = `SmartStudy AI ${info.version}`;
+          document.getElementById("dataHint").textContent = `Data: ${info.dataDir}`;
+          if (!info.secureStorage) {
+            warning.style.display = "block";
+            warning.textContent =
+              "Windows secure storage is unavailable on this account, so the key cannot be saved safely. " +
+              "It will be used for this session only and you will be asked again next time. " +
+              "To store it permanently, sign in as a normal Windows user with a loaded profile.";
+          }
+          if (info.apiKeyConfigured) {
+            setStatus("A key is already saved for this computer. Paste a new one to replace it.", "");
+          }
+        });
+      }
+
+      document.getElementById("reveal").addEventListener("click", () => {
+        const show = keyInput.type === "password";
+        keyInput.type = show ? "text" : "password";
+        document.getElementById("reveal").textContent = show ? "Hide" : "Show";
+      });
+
+      document.getElementById("getKey").addEventListener("click", () => {
+        if (desktop) desktop.openExternal("https://aistudio.google.com/apikey");
+      });
+
+      skipBtn.addEventListener("click", () => {
+        if (desktop) desktop.finishSetup();
+      });
+
+      saveBtn.addEventListener("click", async () => {
+        const key = keyInput.value.trim();
+        if (!key) {
+          setStatus("Paste your Gemini API key first.", "bad");
+          keyInput.focus();
+          return;
+        }
+        saveBtn.disabled = true;
+        skipBtn.disabled = true;
+        setStatus("Saving securely and restarting the AI service…", "");
+        try {
+          const saved = await desktop.saveApiKey(key);
+          if (!saved.ok) {
+            setStatus(saved.error || "The key could not be saved.", "bad");
+            saveBtn.disabled = false;
+            skipBtn.disabled = false;
+            return;
+          }
+          keyInput.value = "";
+          setStatus("Testing the connection with Gemini…", "");
+          const test = await desktop.testApiKey();
+          if (test.ok) {
+            if (saved.persisted) {
+              setStatus(`Connected. Gemini replied using ${test.model || "the configured model"}.`, "ok");
+            } else {
+              setStatus("Connected for this session. The key was not saved (secure storage unavailable).", "warn");
+            }
+            setTimeout(() => desktop.finishSetup(), 1100);
+          } else {
+            setStatus(
+              `The key was saved but Gemini rejected it: ${test.message || "unknown error"}. Check the key and try again.`,
+              "bad",
+            );
+            saveBtn.disabled = false;
+            skipBtn.disabled = false;
+          }
+        } catch (error) {
+          setStatus(error && error.message ? error.message : "Something went wrong while saving the key.", "bad");
+          saveBtn.disabled = false;
+          skipBtn.disabled = false;
+        }
+      });
+
+      keyInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") saveBtn.click();
+      });
+    </script>
+  </body>
+</html>
